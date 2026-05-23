@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jorge Martínez Carrasco — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0b0d0f;
+      --bg2:      #111417;
+      --bg3:      #161a1e;
+      --border:   rgba(255,255,255,0.06);
+      --border2:  rgba(255,255,255,0.11);
+      --text:     #eceef0;
+      --text2:    #7a8490;
+      --text3:    #3a4048;
+      --water:    #3b9eca;
+      --water2:   #1e6fa0;
+      --water-dim:#0d2535;
+      --sans:     'DM Sans', sans-serif;
+      --mono:     'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* barra lateral sutil */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 2px;
+      height: 100vh;
+      background: linear-gradient(to bottom, transparent 0%, var(--water) 30%, var(--water) 70%, transparent 100%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-logo span { color: var(--water); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-pdf {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text2);
+      background: transparent;
+      border: 1px solid var(--border2);
+      padding: 7px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-pdf:hover { color: var(--water); border-color: rgba(59,158,202,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--water);
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--water);
+      opacity: 0.5;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.15em;
+    }
+
+    h1 .last {
+      color: var(--text2);
+      font-weight: 300;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      font-family: var(--mono);
+      color: var(--water);
+      letter-spacing: 0.04em;
+      margin: 1.6rem 0 1.8rem;
+      opacity: 0.8;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text2);
+      max-width: 520px;
+      line-height: 1.75;
+      border-left: 2px solid var(--water);
+      padding-left: 1.2rem;
+      margin-bottom: 2.8rem;
+      box-shadow: -4px 0 18px rgba(59,158,202,0.12);
+    }
+
+    .hero-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .hero-meta a {
+      color: var(--text2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .hero-meta a:hover { color: var(--water); }
+
+    /* ── SECCIÓN ── */
+    section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .sec-label span {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CARDS LO QUE HAGO ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg2);
+      padding: 1.4rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover { background: var(--bg3); box-shadow: inset 0 0 0 1px rgba(59,158,202,0.15); }
+
+    .card-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--water);
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ── PROYECTO ── */
+    .project {
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    @media (max-width: 620px) {
+      .project { grid-template-columns: 1fr; }
+    }
+
+    .project-body {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+    }
+
+    @media (max-width: 620px) {
+      .project-body { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    .project-aside {
+      padding: 2rem;
+      background: var(--bg3);
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .proj-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--water);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .proj-name {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .proj-tech {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--water);
+      opacity: 0.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .proj-desc {
+      font-size: 13.5px;
+      color: var(--text2);
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text2);
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+
+    .proj-status {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text3);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-block { border-top: 1px solid var(--border); padding-top: 1.2rem; transition: opacity 0.2s; }
+    .stat-block:hover { opacity: 0.85; }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--water);
+      line-height: 1;
+      margin-bottom: 3px;
+      font-family: var(--mono);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    /* ── EXPERIENCIA ── */
+    .exp-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 500px) {
+      .exp-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text3);
+      padding-top: 3px;
+    }
+
+    .exp-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .exp-co {
+      font-size: 12px;
+      color: var(--water);
+      font-family: var(--mono);
+      margin-bottom: 5px;
+      opacity: 0.8;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    /* ── SKILLS ── */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      font-size: 13px;
+      color: var(--text2);
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 3px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill:hover { border-color: var(--border2); color: var(--text); }
+
+    .skill.hi {
+      color: var(--water);
+      border-color: rgba(59,158,202,0.35);
+      background: var(--water-dim);
+      box-shadow: 0 0 12px rgba(59,158,202,0.08);
+    }
+
+    /* ── VISIÓN ── */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .vision-grid { grid-template-columns: 1fr; }
+    }
+
+    .vision-card {
+      background: var(--bg2);
+      padding: 1.4rem;
+      transition: background 0.2s;
+    }
+
+    .vision-card:hover { background: var(--bg3); box-shadow: inset 0 0 0 1px rgba(59,158,202,0.15); }
+
+    .vision-code {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--water);
+      opacity: 0.6;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.7rem;
+    }
+
+    .vision-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .vision-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-name {
+      font-size: 13px;
+      color: var(--text3);
+      font-family: var(--mono);
+    }
+
+    .footer-link {
+      font-size: 13px;
+      color: var(--text2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border2);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .footer-link:hover { color: var(--water); border-color: var(--water); }
+
+    /* ── FADE IN ── */
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade.on { opacity: 1; transform: none; }
+
+    @media print {
+      body::after { display: none; }
+      .nav-pdf { display: none; }
+      section, .hero { padding: 1.5rem 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">JMC<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#proyecto">Proyecto</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+    </ul>
+    <a class="nav-pdf" onclick="window.print()">↓ guardar PDF</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="perfil">
+    <div class="hero-tag">Operario GP2A · EDAR Arroyo Culebro · Madrid</div>
+
+    <h1>Jorge<br><span class="last">Martínez Carrasco</span></h1>
+
+    <p class="hero-sub">Operación de planta · Python · Automatización</p>
+
+    <p class="hero-desc">
+      Trabajo en infraestructura crítica de agua en Madrid.
+      Paralelamente me estoy formando en Python y automatización de procesos,
+      con el objetivo de <strong>crecer dentro del sector</strong> y aportar valor
+      más allá de la operación diaria.
+    </p>
+
+    <div class="hero-meta">
+      <span>Madrid, España</span>
+      <span>ACCIONA · Canal de Isabel II</span>
+      <a href="https://linkedin.com/in/mcjorge" target="_blank">↗ linkedin.com/in/mcjorge</a>
+      <a href="https://github.com/jmc0x" target="_blank">↗ github.com/jmc0x</a>
+    </div>
+  </div>
+
+  <!-- LO QUE HAGO -->
+  <section>
+    <div class="sec-label"><span>01 · lo que hago</span></div>
+    <div class="cards fade">
+      <div class="card">
+        <div class="card-dot"></div>
+        <h3>Operación en planta</h3>
+        <p>Control de procesos de agua y fango en EDAR. Turno, incidencias y trazabilidad operacional.</p>
+      </div>
+      <div class="card">
+        <div class="card-dot"></div>
+        <h3>Automatización</h3>
+        <p>Scripts y aplicaciones para digitalizar tareas manuales. Python y Make aplicados al sector industrial.</p>
+      </div>
+      <div class="card">
+        <div class="card-dot"></div>
+        <h3>Trabajo técnico</h3>
+        <p>Soldadura, mecánica y montaje industrial. Más de una década resolviendo problemas con las manos.</p>
+      </div>
+      <div class="card">
+        <div class="card-dot"></div>
+        <h3>Digitalización</h3>
+        <p>Registros, albaranes automáticos y control documental. Eliminar el papel en entornos de planta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTO -->
+  <section id="proyecto">
+    <div class="sec-label"><span>02 · proyecto propio</span></div>
+    <div class="project fade">
+      <div class="project-body">
+        <div class="proj-eyebrow">proyecto de aprendizaje aplicado</div>
+        <h2 class="proj-name">JMCSYS</h2>
+        <p class="proj-tech">Python · Flask · SQLite · UI responsive</p>
+        <p class="proj-desc">
+          Aplicación web para automatizar el control y registro de pesaje de camiones
+          de fango en una EDAR. Diseñada para resolver un problema real que conozco
+          de primera mano como operario: el registro manual es lento y no deja
+          trazabilidad real.
+        </p>
+        <p class="proj-desc">
+          Desarrollé el backend, la base de datos y la interfaz responsive para uso
+          en dispositivos móviles en campo. Nació como proyecto de aprendizaje práctico
+          durante un curso de programación — aplicado a un problema real que conozco
+          de primera mano como operario.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Flask</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">HTML5 / CSS3</span>
+          <span class="tag">PDF automático</span>
+          <span class="tag">UI móvil</span>
+        </div>
+      </div>
+      <div class="project-aside">
+        <span class="proj-status">estado · proyecto personal</span>
+        <div class="stat-block">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Trazabilidad de datos</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Errores de registro manual</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Desarrollador. El mismo que opera la planta.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="sec-label"><span>03 · experiencia</span></div>
+    <div class="fade">
+      <div class="exp-row">
+        <div class="exp-date">2023 — hoy</div>
+        <div>
+          <div class="exp-title">Operario GP2A — Sección Agua y Fango</div>
+          <div class="exp-co">ACCIONA · Canal de Isabel II · Madrid</div>
+          <div class="exp-desc">Control operacional de planta de tratamiento de aguas residuales. Gestión de procesos en línea de agua y fangos. Turno, incidencias y coordinación con equipo técnico.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">Anterior</div>
+        <div>
+          <div class="exp-title">Montador industrial — Aluminio y cerramientos</div>
+          <div class="exp-co">Varios empleadores · Madrid</div>
+          <div class="exp-desc">Instalación y montaje de ventanas, fachadas y cerramientos de aluminio. Trabajo de precisión en obra y taller.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">Jun 2009 — Dic 2010<br>May 2017 — Sep 2019</div>
+        <div>
+          <div class="exp-title">Montador y soldador industrial</div>
+          <div class="exp-co">Coal S.A. · Madrid</div>
+          <div class="exp-desc">Soldadura y montaje de estructuras metálicas en entorno industrial. Dos etapas en la misma empresa, con experiencia acumulada en trabajos de precisión, reparación de vehículos pesados y estructuras en altura.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">Anterior</div>
+        <div>
+          <div class="exp-title">Mantenimiento · Pintura mural</div>
+          <div class="exp-co">Ayuntamiento de Madrid · Centros públicos</div>
+          <div class="exp-desc">Restauración de mobiliario urbano y murales de gran formato en colegios y espacios públicos de Madrid.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section>
+    <div class="sec-label"><span>04 · formación y herramientas</span></div>
+    <div class="skills-wrap fade">
+      <span class="skill hi">Python</span>
+      <span class="skill hi">Make · Automatización</span>
+      <span class="skill">Cursos técnicos EDAR</span>
+      <span class="skill">Control de procesos</span>
+      <span class="skill">Flask</span>
+      <span class="skill">SQLite</span>
+      <span class="skill">HTML5 / CSS3</span>
+      <span class="skill">Git</span>
+      <span class="skill">Linux</span>
+      <span class="skill">Soldadura</span>
+      <span class="skill">Mecánica industrial</span>
+      <span class="skill">Carnet B</span>
+      <span class="skill">Trabajo en turnos</span>
+      <span class="skill">Aprendizaje autodidacta</span>
+    </div>
+  </section>
+
+  <!-- VISIÓN -->
+  <section>
+    <div class="sec-label"><span>05 · hacia dónde voy</span></div>
+    <div class="vision-grid fade">
+      <div class="vision-card">
+        <div class="vision-code">[ AUTO ]</div>
+        <div class="vision-title">Automatización de planta</div>
+        <div class="vision-desc">Digitalizar procesos manuales en entornos industriales usando Python, APIs y herramientas no-code. Menos papel, más trazabilidad.</div>
+      </div>
+      <div class="vision-card">
+        <div class="vision-code">[ DATA ]</div>
+        <div class="vision-title">Datos en operación</div>
+        <div class="vision-desc">Transformar los registros operacionales en información útil. Dashboards, alertas y reportes automáticos para quienes trabajan en planta.</div>
+      </div>
+      <div class="vision-card">
+        <div class="vision-code">[ ROL ]</div>
+        <div class="vision-title">Operario + Desarrollador</div>
+        <div class="vision-desc">Crecer hacia un perfil técnico híbrido: alguien que entiende la planta por dentro y puede construir las herramientas que necesita.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Jorge Martínez Carrasco · Madrid</span>
+    <a href="https://linkedin.com/in/mcjorge" target="_blank" class="footer-link">↗ linkedin.com/in/mcjorge</a>
+  </footer>
+
+</div>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('.fade').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('on');
+    });
+  }, 80);
+</script>
+
+</body>
+</html>
